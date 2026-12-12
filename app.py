@@ -26,8 +26,7 @@ class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
     def log_message(self, fmt, *args):
-        sys.stderr.write("%s - %s
-" % (self.address_string(), fmt % args))
+        sys.stderr.write("%s - %s\n" % (self.address_string(), fmt % args))
 
     def _authed(self):
         if not TOKEN:
@@ -42,6 +41,7 @@ class Handler(BaseHTTPRequestHandler):
             send_json(self, {
                 "ok": True,
                 "service": "sg-script-runner",
+                "region": os.environ.get("RENDER_REGION", os.environ.get("RENDER_REGION_NAME", "")),
                 "time": int(time.time()),
             })
             return
